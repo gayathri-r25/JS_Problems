@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .atm-box {
+            background: white;
+            width: 350px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #output {
+            margin-top: 15px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="atm-box">
+
+        <h2>ATM System</h2>
+
+        <input type="password" id="pin" placeholder="Enter PIN">
+
+        <input type="number" id="amount" placeholder="Enter Amount">
+
+        <div>
+            <button onclick="atm.deposit()">Deposit</button>
+            <button onclick="atm.withdraw()">Withdraw</button>
+            <button onclick="atm.checkBalance()">Check Balance</button>
+            <button onclick="ATM.bankInfo()">Bank Info</button>
+        </div>
+
+        <p id="output"></p>
+
+    </div>
+
+    <script>
+
+        // Parent Class
+        class BankAccount {
+
+            // Constructor
+            constructor(name, balance, pin) {
+                this.name = name;
+                this.balance = balance;
+                this.pin = pin;
+            }
+
+            checkBalance() {
+                document.getElementById("output").innerHTML =
+                    `Balance: ₹${this.balance}`;
+            }
+        }
+
+
+        // Child Class
+        class ATM extends BankAccount {
+
+            // super()
+            constructor(name, balance, pin) {
+                super(name, balance, pin);
+            }
+
+            // Method Overriding
+            checkBalance() {
+
+                let enteredPin =
+                    document.getElementById("pin").value;
+
+                // PIN Verification
+                if (enteredPin != this.pin) {
+
+                    document.getElementById("output").innerHTML =
+                        "Incorrect PIN";
+
+                    return;
+                }
+
+                document.getElementById("output").innerHTML =
+                    `Hello ${this.name}, Your Balance is ₹${this.balance}`;
+            }
+
+            // Deposit Feature
+            deposit() {
+
+                let amount =
+                    Number(document.getElementById("amount").value);
+
+                if (amount <= 0) {
+                    document.getElementById("output").innerHTML =
+                        "Enter valid amount";
+                }
+                else {
+                    this.balance += amount;
+
+                    document.getElementById("output").innerHTML =
+                        `₹${amount} Credited Successfully`;
+                }
+            }
+
+            // Withdrawal Feature
+            withdraw() {
+
+                let enteredPin =
+                    document.getElementById("pin").value;
+
+                let amount =
+                    Number(document.getElementById("amount").value);
+
+                // PIN Verification
+                if (enteredPin != this.pin) {
+
+                    document.getElementById("output").innerHTML =
+                        "Incorrect PIN";
+
+                    return;
+                }
+
+                if (amount <= 0) {
+
+                    document.getElementById("output").innerHTML =
+                        "Enter valid amount";
+                }
+
+                else if (amount > this.balance) {
+
+                    document.getElementById("output").innerHTML =
+                        "Insufficient Balance";
+                }
+
+                else {
+
+                    this.balance -= amount;
+
+                    document.getElementById("output").innerHTML =
+                        `₹${amount} Withdrawn Successfully`;
+                }
+            }
+
+            // Static Method
+            static bankInfo() {
+
+                document.getElementById("output").innerHTML =
+                    "Welcome to ABC Bank ATM";
+            }
+        }
+
+
+        // Object Creation
+        const atm = new ATM("Gayathri", 10000, 1234);
+
+    </script>
+
+</body>
+
+</html>
